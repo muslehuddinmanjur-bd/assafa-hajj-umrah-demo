@@ -139,7 +139,15 @@
                 return `<tr><td>${i+1}</td><td>${p.fullName}</td><td>${p.batchCode || '-'}</td><td>${p.passportNo || '-'}</td><td>${p.passportExpiry || '-'}</td><td>${p.visaStatus || '-'}</td><td>${admDocStatus(p.docs)}</td><td>${admFmtBDT(fee)}</td><td>${admFmtBDT(paid)}</td><td>${admFmtBDT(due)}</td></tr>`;
             }).join('');
             const win = window.open('', '_blank');
-            win.document.write(`<html><head><title>যাত্রী ও ভিসা রিপোর্ট (${batchLabel})</title><style>body{font-family:sans-serif;padding:20px}table{width:100%;border-collapse:collapse;font-size:12px}th,td{border:1px solid #ccc;padding:6px;text-align:left}th{background:#ecfdf5}.meta{margin-bottom:12px;font-size:13px;color:#333}</style></head><body><h2>আস-সাফা হজ্জ ও উমরাহ কাফেলা — যাত্রী ও ডকুমেন্ট রিপোর্ট</h2><div class="meta">ব্যাচ: <strong>${batchLabel}</strong> | যাত্রী: <strong>${list.length}</strong> | মোট ফি: <strong>${admFmtBDT(sumFee)}</strong> | জমা: <strong>${admFmtBDT(sumPaid)}</strong> | বকেয়া: <strong>${admFmtBDT(sumDue)}</strong></div><table><thead><tr><th>#</th><th>নাম</th><th>ব্যাচ</th><th>পাসপোর্ট</th><th>মেয়াদ</th><th>ভিসা</th><th>ডকুমেন্ট</th><th>মোট ফি</th><th>জমা</th><th>বকেয়া</th></tr></thead><tbody>${rowsHtml}</tbody></table><script>window.print();<\/script>
+            win.document.write(`<html><head><title>যাত্রী ও ভিসা রিপোর্ট (${batchLabel})</title><style>body{font-family:sans-serif;padding:20px}table{width:100%;border-collapse:collapse;font-size:12px}th,td{border:1px solid #ccc;padding:6px;text-align:left}th{background:#ecfdf5}.meta{margin-bottom:12px;font-size:13px;color:#333}</style><style>
+.cms-notice-ticker { white-space: nowrap; }
+.cms-notice-track { display: flex; width: max-content; min-width: 200%; animation: cmsNoticeScroll 24s linear infinite; }
+.cms-notice-track span { display: inline-block; padding: 0 4rem; }
+.cms-notice-ticker:hover .cms-notice-track { animation-play-state: paused; }
+@keyframes cmsNoticeScroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) { .cms-notice-track { animation: none; width: 100%; min-width: 0; justify-content: center; white-space: normal; } }
+</style>
+</head><body><h2>আস-সাফা হজ্জ ও উমরাহ কাফেলা — যাত্রী ও ডকুমেন্ট রিপোর্ট</h2><div class="meta">ব্যাচ: <strong>${batchLabel}</strong> | যাত্রী: <strong>${list.length}</strong> | মোট ফি: <strong>${admFmtBDT(sumFee)}</strong> | জমা: <strong>${admFmtBDT(sumPaid)}</strong> | বকেয়া: <strong>${admFmtBDT(sumDue)}</strong></div><table><thead><tr><th>#</th><th>নাম</th><th>ব্যাচ</th><th>পাসপোর্ট</th><th>মেয়াদ</th><th>ভিসা</th><th>ডকুমেন্ট</th><th>মোট ফি</th><th>জমা</th><th>বকেয়া</th></tr></thead><tbody>${rowsHtml}</tbody></table><script>window.print();<\/script>
 </body></html>`);
             win.document.close();
         };
@@ -147,6 +155,36 @@
     </script>
 
     <style>
+
+        /* Public notice ticker */
+        .cms-notice-ticker { display:block; width:100%; overflow:hidden; white-space:nowrap; }
+        .cms-notice-track { display:flex; width:max-content; animation:cmsNoticeScroll 18s linear infinite; will-change:transform; }
+        .cms-notice-track span { display:inline-block; flex:0 0 auto; padding:0 3rem; }
+        .cms-notice-ticker:hover .cms-notice-track,
+        .cms-notice-ticker:focus-within .cms-notice-track { animation-play-state:paused; }
+        @keyframes cmsNoticeScroll {
+            0% { transform:translateX(0); }
+            100% { transform:translateX(-50%); }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .cms-notice-track { animation:none; width:100%; justify-content:center; white-space:normal; }
+        }
+
+        
+        /* Public notice ticker */
+        .cms-notice-ticker { display:block; width:100%; overflow:hidden; white-space:nowrap; }
+        .cms-notice-track { display:flex; width:max-content; animation:cmsNoticeScroll 18s linear infinite; will-change:transform; }
+        .cms-notice-track span { display:inline-block; flex:0 0 auto; padding:0 3rem; }
+        .cms-notice-ticker:hover .cms-notice-track,
+        .cms-notice-ticker:focus-within .cms-notice-track { animation-play-state:paused; }
+        @keyframes cmsNoticeScroll { 0% { transform:translateX(0); } 100% { transform:translateX(-50%); } }
+
+
+        .cms-notice-ticker { display:block; width:100%; overflow:hidden; white-space:nowrap; }
+        .cms-notice-track { display:flex; width:max-content; animation:cmsNoticeScroll 22s linear infinite; will-change:transform; }
+        .cms-notice-track span { display:inline-block; flex:0 0 auto; padding:0 3rem; }
+        .cms-notice-ticker:hover .cms-notice-track { animation-play-state:paused; }
+        @keyframes cmsNoticeScroll { 0% { transform:translateX(0); } 100% { transform:translateX(-50%); } }
         body {
             font-family: 'Hind Siliguri', sans-serif;
             background-color: #fafaf9;
@@ -183,6 +221,38 @@
         .hero-bg {
             background: linear-gradient(135deg, rgba(2, 44, 34, 0.92) 0%, rgba(6, 95, 70, 0.82) 100%),
                         url('https://images.unsplash.com/photo-1591604129939-f1efa4d9f7fa?auto=format&fit=crop&w=1920&q=80') center/cover no-repeat;
+        }
+        /* Public homepage hero image slider */
+        #home { isolation:isolate; }
+        .public-hero-slides { position:absolute; inset:0; z-index:0; overflow:hidden; }
+        .public-hero-slide {
+            position:absolute; inset:0; width:100%; height:100%; object-fit:cover;
+            opacity:0; transform:scale(1.10);
+            transition:opacity 2.0s cubic-bezier(.22,.61,.36,1), transform 8.0s ease-out;
+            will-change:opacity,transform;
+        }
+        .public-hero-slide.is-active { opacity:1; transform:scale(1.015); }
+        .public-hero-slide.was-active { opacity:0; transform:scale(1.10); }
+        .public-hero-shade {
+            position:absolute; inset:0;
+            background:linear-gradient(90deg,rgba(2,35,27,.88) 0%,rgba(2,44,34,.72) 52%,rgba(2,44,34,.42) 100%),
+                       linear-gradient(0deg,rgba(2,35,27,.38),transparent 55%);
+        }
+        .public-hero-controls { display:flex; align-items:center; gap:.55rem; }
+        .public-hero-dot { width:8px; height:8px; border-radius:999px; background:rgba(255,255,255,.48); transition:all .25s ease; }
+        .public-hero-dot.is-active { width:25px; background:#fbbf24; }
+        .public-hero-arrow {
+            display:inline-flex; align-items:center; justify-content:center; width:36px; height:36px;
+            border-radius:999px; color:white; background:rgba(255,255,255,.14);
+            border:1px solid rgba(255,255,255,.28); backdrop-filter:blur(8px);
+            transition:background .2s ease;
+        }
+        .public-hero-arrow:hover { background:rgba(255,255,255,.28); }
+        @media (max-width:640px) {
+            .public-hero-shade { background:linear-gradient(90deg,rgba(2,35,27,.84),rgba(2,44,34,.58)),linear-gradient(0deg,rgba(2,35,27,.28),transparent 60%); }
+        }
+        @media (prefers-reduced-motion:reduce) {
+            .public-hero-slide { transition:none; transform:none; }
         }
         /* Toast animation */
         @keyframes slideInUp {
@@ -376,6 +446,15 @@
             .admin-receipt .w-12.h-12 i { font-size: 32px !important; }
         }
     </style>
+
+<style id="booking-click-layer-fix">
+#public-hero-shade,
+.public-hero-shade,
+#public-hero-stage,
+.public-hero-stage { pointer-events: none !important; }
+header { position: relative; z-index: 40 !important; }
+</style>
+
 </head>
 <body class="antialiased overflow-x-hidden">
 
@@ -401,6 +480,7 @@
                     <a href="#services" class="hover:text-emerald-900 transition">সেবাসমূহ</a>
                     <a href="#process" class="hover:text-emerald-900 transition">প্রক্রিয়া</a>
                     <a href="#faq" class="hover:text-emerald-900 transition">সাধারণ জিজ্ঞাসা</a>
+                    <a href="#cms-public-gallery" class="hover:text-emerald-900 transition">গ্যালারি</a>
                     <a href="#contact" class="hover:text-emerald-900 transition">যোগাযোগ</a>
                 </nav>
 
@@ -431,6 +511,7 @@
             <a href="#services" class="mobile-link block px-3 py-2.5 rounded-lg font-medium text-stone-700 hover:bg-emerald-50 hover:text-emerald-900">সেবাসমূহ</a>
             <a href="#process" class="mobile-link block px-3 py-2.5 rounded-lg font-medium text-stone-700 hover:bg-emerald-50 hover:text-emerald-900">প্রক্রিয়া</a>
             <a href="#faq" class="mobile-link block px-3 py-2.5 rounded-lg font-medium text-stone-700 hover:bg-emerald-50 hover:text-emerald-900">সাধারণ জিজ্ঞাসা</a>
+            <a href="#cms-public-gallery" class="mobile-link block px-3 py-2.5 rounded-lg font-medium text-stone-700 hover:bg-emerald-50 hover:text-emerald-900">গ্যালারি</a>
             <a href="#contact" class="mobile-link block px-3 py-2.5 rounded-lg font-medium text-stone-700 hover:bg-emerald-50 hover:text-emerald-900">যোগাযোগ</a>
             <button type="button" onclick="openCustomerPortal(); toggleMobileMenu();" class="w-full mt-2 flex justify-center items-center gap-2 bg-white text-emerald-900 border border-emerald-200 font-semibold px-5 py-3 rounded-xl">
                 <i class="fa-solid fa-user"></i> যাত্রী পোর্টাল
@@ -447,7 +528,9 @@
 
 
     <!-- 2. Hero Section -->
-    <section id="home" class="hero-bg relative text-white py-20 sm:py-28 lg:py-32">
+    <section id="home" class="hero-bg relative text-white py-12 sm:py-16 lg:py-20">
+        <div id="public-hero-slides" class="public-hero-slides" aria-hidden="true"></div>
+        <div id="public-hero-shade" class="public-hero-shade pointer-events-none absolute inset-0 z-[1]"></div>
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
             <div class="max-w-3xl">
                 <div class="inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm border border-gold-500/40 rounded-full px-4 py-1.5 text-sm font-medium text-amber-200 mb-6">
@@ -499,6 +582,13 @@
                             <p class="font-bold text-lg">৫,০০০+ সন্তুষ্ট হাজী</p>
                             <p class="text-xs text-emerald-100/80">আস্থা ও ভালোবাসার প্রতীক</p>
                         </div>
+                    </div>
+                </div>
+                <div id="public-hero-slider-controls" class="hidden mt-7 items-center justify-between gap-4" aria-label="স্লাইডার নিয়ন্ত্রণ">
+                    <div id="public-hero-dots" class="public-hero-controls" aria-label="স্লাইড নির্বাচন"></div>
+                    <div class="flex items-center gap-2">
+                        <button type="button" class="public-hero-arrow" onclick="publicHeroStep(-1)" aria-label="আগের ছবি"><i class="fa-solid fa-chevron-left"></i></button>
+                        <button type="button" class="public-hero-arrow" onclick="publicHeroStep(1)" aria-label="পরের ছবি"><i class="fa-solid fa-chevron-right"></i></button>
                     </div>
                 </div>
             </div>
@@ -868,6 +958,114 @@
     </div>
 
     <!-- ==================== ADMIN PORTAL WRAPPER (Single File SPA) ==================== -->
+    <div id="booking-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 backdrop-blur-sm p-4">
+        <div class="bg-white rounded-3xl max-w-lg w-full shadow-2xl overflow-hidden transform transition-all">
+            <div class="bg-emerald-900 px-6 py-5 flex justify-between items-center text-white">
+                <div>
+                    <h3 class="text-xl font-bold">প্যাকেজ বুকিং ফর্ম</h3>
+                    <p class="text-xs text-amber-300 mt-0.5" id="modal-package-name">নির্বাচিত প্যাকেজ</p>
+                </div>
+                <button onclick="closeBookingModal()" class="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center transition">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+
+            <form id="booking-form" class="p-6 space-y-4">
+                <input type="hidden" id="selected-package-input" name="package">
+                <div>
+                    <label class="block text-sm font-semibold text-stone-700 mb-1">পূর্ণ নাম *</label>
+                    <input type="text" required placeholder="আপনার নাম লিখুন" class="w-full px-4 py-2.5 rounded-xl border border-stone-300 focus:outline-none focus:ring-2 focus:ring-emerald-900">
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-sm font-semibold text-stone-700 mb-1">মোবাইল নম্বর *</label>
+                        <input type="tel" required placeholder="01XXXXXXXXX" class="w-full px-4 py-2.5 rounded-xl border border-stone-300 focus:outline-none focus:ring-2 focus:ring-emerald-900">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold text-stone-700 mb-1">যাত্রী সংখ্যা *</label>
+                        <input type="number" min="1" value="1" required class="w-full px-4 py-2.5 rounded-xl border border-stone-300 focus:outline-none focus:ring-2 focus:ring-emerald-900">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-sm font-semibold text-stone-700 mb-1">ইমেইল (ঐচ্ছিক)</label>
+                    <input type="email" placeholder="example@mail.com" class="w-full px-4 py-2.5 rounded-xl border border-stone-300 focus:outline-none focus:ring-2 focus:ring-emerald-900">
+                </div>
+                <div>
+                    <label class="block text-sm font-semibold text-stone-700 mb-1">বিশেষ নোট / মন্তব্য</label>
+                    <textarea rows="2" placeholder="যদি কোনো বিশেষ অনুরোধ থাকে..." class="w-full px-4 py-2.5 rounded-xl border border-stone-300 focus:outline-none focus:ring-2 focus:ring-emerald-900"></textarea>
+                </div>
+                <button type="submit" class="w-full bg-gold-600 hover:bg-gold-700 text-white font-bold py-3 rounded-xl shadow-md transition">
+                    বুকিং অনুরোধ নিশ্চিত করুন
+                </button>
+            </form>
+        </div>
+    </div>
+<!-- ==================== CUSTOMER PORTAL (LOCAL DEMO) ==================== -->
+    <div id="customer-portal-wrapper" class="admin-hidden min-h-screen bg-stone-100 pb-16">
+        <div class="bg-emerald-950 text-white py-4 px-4 sm:px-6 shadow">
+            <div class="max-w-5xl mx-auto flex items-center justify-between gap-3">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-gold-600 flex items-center justify-center"><i class="fa-solid fa-user"></i></div>
+                    <div><h2 class="font-bold text-lg">যাত্রী পোর্টাল</h2><p class="text-xs text-amber-200">আপনার হজ্জ ও উমরাহ যাত্রার তথ্য</p></div>
+                </div>
+                <button type="button" onclick="closeCustomerPortal()" class="bg-white/15 border border-white/30 px-3 py-2 rounded-xl text-sm font-semibold">
+                    <i class="fa-solid fa-arrow-left mr-1"></i> ওয়েবসাইটে ফিরুন
+                </button>
+            </div>
+        </div>
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 mt-8">
+            <div class="max-w-xl mx-auto bg-white rounded-3xl border border-stone-200 shadow-sm p-6 sm:p-8">
+                <div class="text-center mb-6">
+                    <div class="w-14 h-14 mx-auto rounded-2xl bg-emerald-50 text-emerald-900 flex items-center justify-center text-2xl mb-3"><i class="fa-solid fa-id-card"></i></div>
+                    <h3 class="text-2xl font-bold text-emerald-950">নিজের যাত্রার তথ্য দেখুন</h3>
+                    <p class="text-sm text-stone-500 mt-1">ডেমোতে নিবন্ধনের সময় দেওয়া মোবাইল নম্বর ও পাসপোর্ট নম্বর লিখুন।</p>
+                </div>
+                <form id="customer-portal-login" class="space-y-4">
+                    <div><label class="block text-sm font-semibold mb-1">মোবাইল নম্বর</label><input id="cp-phone" type="tel" required placeholder="যেমন: 017XXXXXXXX" class="w-full px-4 py-3 rounded-xl border border-stone-300 focus:outline-none focus:ring-2 focus:ring-emerald-700"></div>
+                    <div><label class="block text-sm font-semibold mb-1">পাসপোর্ট নম্বর</label><input id="cp-passport" type="text" required placeholder="পাসপোর্ট নম্বর লিখুন" class="w-full px-4 py-3 rounded-xl border border-stone-300 uppercase focus:outline-none focus:ring-2 focus:ring-emerald-700"></div>
+                    <button type="submit" class="w-full bg-emerald-900 hover:bg-emerald-800 text-white font-bold py-3 rounded-xl"><i class="fa-solid fa-lock-open mr-1"></i> তথ্য দেখুন</button>
+                    <p id="cp-error" class="text-sm text-red-700 font-semibold text-center"></p>
+                </form>
+                <p class="text-xs text-stone-400 text-center mt-5">এটি স্থানীয় ডেমো লগইন; প্রকৃত গ্রাহক ব্যবহারের জন্য নিরাপদ অনলাইন অথেনটিকেশন প্রয়োজন।</p>
+            </div>
+            <div id="cp-result" class="admin-hidden mt-6 space-y-5">
+                <div class="bg-white rounded-2xl border border-stone-200 p-5 flex flex-wrap items-center justify-between gap-3">
+                    <div><p class="text-xs text-stone-500">স্বাগতম</p><h3 id="cp-name" class="text-xl font-bold text-emerald-950"></h3><p id="cp-package" class="text-sm text-stone-600"></p></div>
+                    <button type="button" onclick="customerPortalLogout()" class="text-sm font-semibold text-emerald-900 border border-emerald-200 px-4 py-2 rounded-xl">লগআউট</button>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    <div class="bg-white rounded-2xl border p-5"><p class="text-xs text-stone-500">মোট প্যাকেজ ফি</p><p id="cp-fee" class="text-2xl font-bold text-emerald-950 mt-1"></p></div>
+                    <div class="bg-white rounded-2xl border p-5"><p class="text-xs text-stone-500">মোট জমা</p><p id="cp-paid" class="text-2xl font-bold text-emerald-700 mt-1"></p></div>
+                    <div class="bg-white rounded-2xl border p-5"><p class="text-xs text-stone-500">বকেয়া</p><p id="cp-due" class="text-2xl font-bold text-red-700 mt-1"></p></div>
+                </div>
+                <div class="bg-white rounded-2xl border border-stone-200 p-5">
+                    <h3 class="font-bold text-emerald-950 mb-4">যাত্রার অগ্রগতি</h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
+                        <div><span class="text-stone-500">পাসপোর্ট নম্বর:</span> <strong id="cp-passport-view"></strong></div>
+                        <div><span class="text-stone-500">পাসপোর্টের মেয়াদ:</span> <strong id="cp-expiry"></strong></div>
+                        <div><span class="text-stone-500">ফ্লাইট ব্যাচ:</span> <strong id="cp-batch"></strong></div>
+                        <div><span class="text-stone-500">ভিসা স্ট্যাটাস:</span> <strong id="cp-visa"></strong></div>
+                        <div class="sm:col-span-2"><span class="text-stone-500">ডকুমেন্ট স্ট্যাটাস:</span> <strong id="cp-docs"></strong></div>
+                    </div>
+                </div>
+                <div class="bg-white rounded-2xl border border-stone-200 p-5">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                        <div>
+                            <h3 class="font-bold text-emerald-950">অনলাইন ডকুমেন্ট আপলোড</h3>
+                            <p class="text-xs text-stone-500">মোবাইল ক্যামেরা, গ্যালারি বা ফাইল থেকে ছবি/PDF (পাসপোর্ট, এনআইডি, ছবি ও টিকা সনদ) আপলোড করুন।</p>
+                        </div>
+                        <span id="cp-doc-status-msg" class="text-xs font-semibold text-emerald-700"></span>
+                    </div>
+                    <div id="cp-doc-upload-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
+                </div>
+                <div class="bg-white rounded-2xl border border-stone-200 p-5">
+                    <h3 class="font-bold text-emerald-950 mb-3">আপনার পেমেন্টের ইতিহাস</h3>
+                    <div class="overflow-x-auto"><table class="w-full text-sm text-left"><thead class="bg-emerald-50"><tr><th class="p-3">রিসিট</th><th class="p-3">তারিখ</th><th class="p-3">মাধ্যম</th><th class="p-3">পরিমাণ</th></tr></thead><tbody id="cp-payment-rows"></tbody></table></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <div id="admin-portal-wrapper" class="admin-hidden min-h-screen bg-stone-100 pb-16">
         <div class="bg-emerald-950 text-white py-4 px-4 sm:px-6 lg:px-8 shadow no-print">
             <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
@@ -1399,7 +1597,8 @@
                             <button type="button" data-wm-tab="homepage" class="wm-tab px-3.5 py-2 rounded-xl text-xs font-semibold bg-emerald-900 text-white">হোমপেজ সম্পাদনা</button>
                             <button type="button" data-wm-tab="packages" class="wm-tab px-3.5 py-2 rounded-xl text-xs font-semibold bg-stone-100 text-stone-700">প্যাকেজ ব্যবস্থাপনা</button>
                             <button type="button" data-wm-tab="services" class="wm-tab px-3.5 py-2 rounded-xl text-xs font-semibold bg-stone-100 text-stone-700">সেবা ও পরিচিতি</button>
-                            <button type="button" data-wm-tab="gallery" class="wm-tab px-3.5 py-2 rounded-xl text-xs font-semibold bg-stone-100 text-stone-700">গ্যালারি ও নোটিশ</button>
+                            <button type="button" data-wm-tab="gallery" class="wm-tab px-3.5 py-2 rounded-xl text-xs font-semibold bg-stone-100 text-stone-700">গ্যালারি</button>
+                            <button type="button" data-wm-tab="notice" class="wm-tab px-3.5 py-2 rounded-xl text-xs font-semibold bg-stone-100 text-stone-700">নোটিশ</button>
                             <button type="button" data-wm-tab="contact" class="wm-tab px-3.5 py-2 rounded-xl text-xs font-semibold bg-stone-100 text-stone-700">যোগাযোগ ও সামাজিক মাধ্যম</button>
                             <button type="button" data-wm-tab="faq" class="wm-tab px-3.5 py-2 rounded-xl text-xs font-semibold bg-stone-100 text-stone-700">FAQ ব্যবস্থাপনা</button>
                         </div>
@@ -1419,115 +1618,10 @@
         </div>
     </div>
 
-    <!-- ==================== CUSTOMER PORTAL (LOCAL DEMO) ==================== -->
-    <div id="customer-portal-wrapper" class="admin-hidden min-h-screen bg-stone-100 pb-16">
-        <div class="bg-emerald-950 text-white py-4 px-4 sm:px-6 shadow">
-            <div class="max-w-5xl mx-auto flex items-center justify-between gap-3">
-                <div class="flex items-center gap-3">
-                    <div class="w-10 h-10 rounded-xl bg-gold-600 flex items-center justify-center"><i class="fa-solid fa-user"></i></div>
-                    <div><h2 class="font-bold text-lg">যাত্রী পোর্টাল</h2><p class="text-xs text-amber-200">আপনার হজ্জ ও উমরাহ যাত্রার তথ্য</p></div>
-                </div>
-                <button type="button" onclick="closeCustomerPortal()" class="bg-white/15 border border-white/30 px-3 py-2 rounded-xl text-sm font-semibold">
-                    <i class="fa-solid fa-arrow-left mr-1"></i> ওয়েবসাইটে ফিরুন
-                </button>
-            </div>
-        </div>
-        <div class="max-w-5xl mx-auto px-4 sm:px-6 mt-8">
-            <div class="max-w-xl mx-auto bg-white rounded-3xl border border-stone-200 shadow-sm p-6 sm:p-8">
-                <div class="text-center mb-6">
-                    <div class="w-14 h-14 mx-auto rounded-2xl bg-emerald-50 text-emerald-900 flex items-center justify-center text-2xl mb-3"><i class="fa-solid fa-id-card"></i></div>
-                    <h3 class="text-2xl font-bold text-emerald-950">নিজের যাত্রার তথ্য দেখুন</h3>
-                    <p class="text-sm text-stone-500 mt-1">ডেমোতে নিবন্ধনের সময় দেওয়া মোবাইল নম্বর ও পাসপোর্ট নম্বর লিখুন।</p>
-                </div>
-                <form id="customer-portal-login" class="space-y-4">
-                    <div><label class="block text-sm font-semibold mb-1">মোবাইল নম্বর</label><input id="cp-phone" type="tel" required placeholder="যেমন: 017XXXXXXXX" class="w-full px-4 py-3 rounded-xl border border-stone-300 focus:outline-none focus:ring-2 focus:ring-emerald-700"></div>
-                    <div><label class="block text-sm font-semibold mb-1">পাসপোর্ট নম্বর</label><input id="cp-passport" type="text" required placeholder="পাসপোর্ট নম্বর লিখুন" class="w-full px-4 py-3 rounded-xl border border-stone-300 uppercase focus:outline-none focus:ring-2 focus:ring-emerald-700"></div>
-                    <button type="submit" class="w-full bg-emerald-900 hover:bg-emerald-800 text-white font-bold py-3 rounded-xl"><i class="fa-solid fa-lock-open mr-1"></i> তথ্য দেখুন</button>
-                    <p id="cp-error" class="text-sm text-red-700 font-semibold text-center"></p>
-                </form>
-                <p class="text-xs text-stone-400 text-center mt-5">এটি স্থানীয় ডেমো লগইন; প্রকৃত গ্রাহক ব্যবহারের জন্য নিরাপদ অনলাইন অথেনটিকেশন প্রয়োজন।</p>
-            </div>
-            <div id="cp-result" class="admin-hidden mt-6 space-y-5">
-                <div class="bg-white rounded-2xl border border-stone-200 p-5 flex flex-wrap items-center justify-between gap-3">
-                    <div><p class="text-xs text-stone-500">স্বাগতম</p><h3 id="cp-name" class="text-xl font-bold text-emerald-950"></h3><p id="cp-package" class="text-sm text-stone-600"></p></div>
-                    <button type="button" onclick="customerPortalLogout()" class="text-sm font-semibold text-emerald-900 border border-emerald-200 px-4 py-2 rounded-xl">লগআউট</button>
-                </div>
-                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                    <div class="bg-white rounded-2xl border p-5"><p class="text-xs text-stone-500">মোট প্যাকেজ ফি</p><p id="cp-fee" class="text-2xl font-bold text-emerald-950 mt-1"></p></div>
-                    <div class="bg-white rounded-2xl border p-5"><p class="text-xs text-stone-500">মোট জমা</p><p id="cp-paid" class="text-2xl font-bold text-emerald-700 mt-1"></p></div>
-                    <div class="bg-white rounded-2xl border p-5"><p class="text-xs text-stone-500">বকেয়া</p><p id="cp-due" class="text-2xl font-bold text-red-700 mt-1"></p></div>
-                </div>
-                <div class="bg-white rounded-2xl border border-stone-200 p-5">
-                    <h3 class="font-bold text-emerald-950 mb-4">যাত্রার অগ্রগতি</h3>
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
-                        <div><span class="text-stone-500">পাসপোর্ট নম্বর:</span> <strong id="cp-passport-view"></strong></div>
-                        <div><span class="text-stone-500">পাসপোর্টের মেয়াদ:</span> <strong id="cp-expiry"></strong></div>
-                        <div><span class="text-stone-500">ফ্লাইট ব্যাচ:</span> <strong id="cp-batch"></strong></div>
-                        <div><span class="text-stone-500">ভিসা স্ট্যাটাস:</span> <strong id="cp-visa"></strong></div>
-                        <div class="sm:col-span-2"><span class="text-stone-500">ডকুমেন্ট স্ট্যাটাস:</span> <strong id="cp-docs"></strong></div>
-                    </div>
-                </div>
-                <div class="bg-white rounded-2xl border border-stone-200 p-5">
-                    <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
-                        <div>
-                            <h3 class="font-bold text-emerald-950">অনলাইন ডকুমেন্ট আপলোড</h3>
-                            <p class="text-xs text-stone-500">মোবাইল ক্যামেরা, গ্যালারি বা ফাইল থেকে ছবি/PDF (পাসপোর্ট, এনআইডি, ছবি ও টিকা সনদ) আপলোড করুন।</p>
-                        </div>
-                        <span id="cp-doc-status-msg" class="text-xs font-semibold text-emerald-700"></span>
-                    </div>
-                    <div id="cp-doc-upload-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
-                </div>
-                <div class="bg-white rounded-2xl border border-stone-200 p-5">
-                    <h3 class="font-bold text-emerald-950 mb-3">আপনার পেমেন্টের ইতিহাস</h3>
-                    <div class="overflow-x-auto"><table class="w-full text-sm text-left"><thead class="bg-emerald-50"><tr><th class="p-3">রিসিট</th><th class="p-3">তারিখ</th><th class="p-3">মাধ্যম</th><th class="p-3">পরিমাণ</th></tr></thead><tbody id="cp-payment-rows"></tbody></table></div>
-                </div>
-            </div>
-        </div>
-    </div>
+    
 
     <!-- 8. Interactive Booking Modal -->
-    <div id="booking-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 backdrop-blur-sm p-4">
-        <div class="bg-white rounded-3xl max-w-lg w-full shadow-2xl overflow-hidden transform transition-all">
-            <div class="bg-emerald-900 px-6 py-5 flex justify-between items-center text-white">
-                <div>
-                    <h3 class="text-xl font-bold">প্যাকেজ বুকিং ফর্ম</h3>
-                    <p class="text-xs text-amber-300 mt-0.5" id="modal-package-name">নির্বাচিত প্যাকেজ</p>
-                </div>
-                <button onclick="closeBookingModal()" class="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center transition">
-                    <i class="fa-solid fa-xmark text-lg"></i>
-                </button>
-            </div>
-
-            <form id="booking-form" class="p-6 space-y-4">
-                <input type="hidden" id="selected-package-input" name="package">
-                <div>
-                    <label class="block text-sm font-semibold text-stone-700 mb-1">পূর্ণ নাম *</label>
-                    <input type="text" required placeholder="আপনার নাম লিখুন" class="w-full px-4 py-2.5 rounded-xl border border-stone-300 focus:outline-none focus:ring-2 focus:ring-emerald-900">
-                </div>
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div>
-                        <label class="block text-sm font-semibold text-stone-700 mb-1">মোবাইল নম্বর *</label>
-                        <input type="tel" required placeholder="01XXXXXXXXX" class="w-full px-4 py-2.5 rounded-xl border border-stone-300 focus:outline-none focus:ring-2 focus:ring-emerald-900">
-                    </div>
-                    <div>
-                        <label class="block text-sm font-semibold text-stone-700 mb-1">যাত্রী সংখ্যা *</label>
-                        <input type="number" min="1" value="1" required class="w-full px-4 py-2.5 rounded-xl border border-stone-300 focus:outline-none focus:ring-2 focus:ring-emerald-900">
-                    </div>
-                </div>
-                <div>
-                    <label class="block text-sm font-semibold text-stone-700 mb-1">ইমেইল (ঐচ্ছিক)</label>
-                    <input type="email" placeholder="example@mail.com" class="w-full px-4 py-2.5 rounded-xl border border-stone-300 focus:outline-none focus:ring-2 focus:ring-emerald-900">
-                </div>
-                <div>
-                    <label class="block text-sm font-semibold text-stone-700 mb-1">বিশেষ নোট / মন্তব্য</label>
-                    <textarea rows="2" placeholder="যদি কোনো বিশেষ অনুরোধ থাকে..." class="w-full px-4 py-2.5 rounded-xl border border-stone-300 focus:outline-none focus:ring-2 focus:ring-emerald-900"></textarea>
-                </div>
-                <button type="submit" class="w-full bg-gold-600 hover:bg-gold-700 text-white font-bold py-3 rounded-xl shadow-md transition">
-                    বুকিং অনুরোধ নিশ্চিত করুন
-                </button>
-            </form>
-        </div>
-    </div>
+    
 
     <!-- Custom Toast Notification (No alert() used) -->
     <div id="toast" class="fixed bottom-6 right-6 z-[60] hidden max-w-sm bg-emerald-900 text-white px-5 py-4 rounded-2xl shadow-2xl border border-gold-500/40 items-center gap-3">
@@ -1788,18 +1882,25 @@
         const selectedPackageInput = document.getElementById('selected-package-input');
 
         function openBookingModal(packageName) {
-            modalPackageName.textContent = packageName;
-            selectedPackageInput.value = packageName;
+            if (!bookingModal || !modalPackageName || !selectedPackageInput) return;
+            modalPackageName.textContent = packageName || 'সাধারণ বুকিং অনুসন্ধান';
+            selectedPackageInput.value = packageName || '';
             bookingModal.classList.remove('hidden');
             bookingModal.classList.add('flex');
-            document.body.style.overflow = 'hidden';
+            bookingModal.style.setProperty('display', 'flex', 'important');
+            bookingModal.style.setProperty('z-index', '99999', 'important');
+            bookingModal.setAttribute('aria-hidden', 'false');
         }
+        window.openBookingModal = openBookingModal;
 
         function closeBookingModal() {
+            if (!bookingModal) return;
             bookingModal.classList.add('hidden');
             bookingModal.classList.remove('flex');
-            document.body.style.overflow = '';
+            bookingModal.style.setProperty('display', 'none', 'important');
+            bookingModal.setAttribute('aria-hidden', 'true');
         }
+        window.closeBookingModal = closeBookingModal;
 
         bookingModal.addEventListener('click', (e) => {
             if (e.target === bookingModal) closeBookingModal();
@@ -1846,9 +1947,11 @@
         function saveSharedPortalState(state) {
             try {
                 localStorage.setItem(SHARED_STORAGE_KEY, JSON.stringify(state));
+                return true;
             } catch (err) {
                 window.__sharedPortalStateFallback = state;
-                console.warn('localStorage write failed, using memory fallback:', err);
+                console.warn('localStorage write failed:', err);
+                return false;
             }
         }
 
@@ -2919,6 +3022,7 @@
             footerCopy: '© ২০২৬ আস-সাফা হজ্জ ও উমরাহ কাফেলা। সর্বস্বত্ব সংরক্ষিত।',
             notice: '২০২৭ হজ্জ ও উমরাহ প্রাক-নিবন্ধন চলছে।',
             galleryUrls: '',
+            heroSliderUrls: '',
             socials: { facebook: '#', whatsapp: '#', youtube: '#' },
             services: [
                 { title: 'ভিসা প্রসেসিং', desc: 'ঝামেলামুক্ত ও দ্রুততম সময়ে হজ্জ এবং ই-উমরাহ ভিসা অনুমোদনের সম্পূর্ণ দায়িত্ব আমাদের অভিজ্ঞ টিমের।' },
@@ -2981,96 +3085,261 @@
             }));
         }
 
+        // Public homepage slider: images are supplied from Website Management > Gallery.
+        let publicHeroIndex = 0;
+        let publicHeroTimer = null;
+        let publicHeroImages = [];
+
+        function publicHeroRender() {
+            const stage = document.getElementById('public-hero-slides');
+            const dots = document.getElementById('public-hero-dots');
+            const controls = document.getElementById('public-hero-slider-controls');
+            if (!stage || !dots || !controls) return;
+            if (!publicHeroImages.length) {
+                stage.innerHTML = '';
+                delete stage.dataset.signature;
+                dots.innerHTML = '';
+                controls.classList.add('hidden');
+                controls.classList.remove('flex');
+                return;
+            }
+            publicHeroIndex = ((publicHeroIndex % publicHeroImages.length) + publicHeroImages.length) % publicHeroImages.length;
+            const signature = publicHeroImages.join('|');
+            // Keep the same image elements in the DOM so CSS can cross-fade between them.
+            if (stage.dataset.signature !== signature) {
+                stage.innerHTML = publicHeroImages.map((src, i) =>
+                    `<img class="public-hero-slide" src="${src}" alt="" ${i === 0 ? 'fetchpriority="high"' : 'loading="lazy"'}>`
+                ).join('');
+                stage.dataset.signature = signature;
+                // Start the first image visibly, then let subsequent changes animate.
+                const first = stage.querySelectorAll('.public-hero-slide')[publicHeroIndex];
+                if (first) requestAnimationFrame(() => first.classList.add('is-active'));
+            }
+            stage.querySelectorAll('.public-hero-slide').forEach((img, i) => {
+                img.classList.toggle('is-active', i === publicHeroIndex);
+            });
+            dots.innerHTML = publicHeroImages.map((_, i) =>
+                `<button type="button" class="public-hero-dot ${i === publicHeroIndex ? 'is-active' : ''}" onclick="publicHeroGo(${i})" aria-label="স্লাইড ${i+1}"></button>`
+            ).join('');
+            controls.classList.remove('hidden');
+            controls.classList.add('flex');
+        }
+
+        function publicHeroGo(index) {
+            if (!publicHeroImages.length) return;
+            publicHeroIndex = (index + publicHeroImages.length) % publicHeroImages.length;
+            publicHeroRender();
+            publicHeroStart();
+        }
+
+        function publicHeroStep(direction) {
+            publicHeroGo(publicHeroIndex + direction);
+        }
+
+        function publicHeroStart() {
+            if (publicHeroTimer) clearInterval(publicHeroTimer);
+            publicHeroTimer = null;
+            if (publicHeroImages.length < 2 || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+            const home = document.getElementById('home');
+            if (home && home.matches(':hover')) return;
+            publicHeroTimer = setInterval(() => {
+                publicHeroIndex = (publicHeroIndex + 1) % publicHeroImages.length;
+                publicHeroRender();
+            }, 7500);
+        }
+
+        function publicHeroInit(rawUrls) {
+            const urls = String(rawUrls || '').split(/\r?\n/).map(v => v.trim()).filter(Boolean).slice(0, 5);
+            publicHeroImages = urls.map(url => url.startsWith('data:image/') ? url : wmSafeImageUrl(url)).filter(Boolean);
+            publicHeroIndex = 0;
+            publicHeroRender();
+            publicHeroStart();
+            const home = document.getElementById('home');
+            if (home && !home.dataset.heroPauseBound) {
+                home.dataset.heroPauseBound = '1';
+                home.addEventListener('mouseenter', () => { if (publicHeroTimer) clearInterval(publicHeroTimer); publicHeroTimer = null; });
+                home.addEventListener('mouseleave', publicHeroStart);
+                home.addEventListener('focusin', () => { if (publicHeroTimer) clearInterval(publicHeroTimer); publicHeroTimer = null; });
+                home.addEventListener('focusout', publicHeroStart);
+            }
+        }
+
         function applyCmsToPublicSite() {
-            if (typeof DEFAULT_CMS_SITE === 'undefined') return;
             const state = admLoadState();
             const site = admGetCmsSite(state);
             const pkgs = admGetCmsPackages(state);
 
+            // Homepage / hero
             const heroSection = document.querySelector('#home .max-w-3xl');
             if (heroSection) {
                 const badgeSpan = heroSection.querySelector('.inline-flex span:last-child');
                 if (badgeSpan) badgeSpan.textContent = site.heroBadge;
                 const h2 = heroSection.querySelector('h2');
-                if (h2) h2.innerHTML = `${site.heroTitlePrefix} <span class="text-gold-500">${site.heroTitleHighlight}</span> যাত্রার বিশ্বস্ত সঙ্গী`;
+                if (h2) {
+                    h2.replaceChildren(document.createTextNode((site.heroTitlePrefix || '') + ' '));
+                    const highlight = document.createElement('span');
+                    highlight.className = 'text-gold-500';
+                    highlight.textContent = site.heroTitleHighlight || '';
+                    h2.append(highlight, document.createTextNode(' যাত্রার বিশ্বস্ত সঙ্গী'));
+                }
                 const subP = heroSection.querySelector('p.text-lg');
                 if (subP) subP.textContent = site.heroSubtitle;
 
-                const badgeCards = heroSection.querySelectorAll('.grid.grid-cols-1.sm\:grid-cols-3 > div');
-                const bData = [
+                const badgeCards = heroSection.querySelectorAll(':scope > .grid > div');
+                const badgeData = [
                     [site.badge1Title, site.badge1Sub],
                     [site.badge2Title, site.badge2Sub],
                     [site.badge3Title, site.badge3Sub]
                 ];
                 badgeCards.forEach((card, i) => {
                     const ps = card.querySelectorAll('p');
-                    if (ps[0] && bData[i]) ps[0].textContent = bData[i][0];
-                    if (ps[1] && bData[i]) ps[1].textContent = bData[i][1];
+                    if (badgeData[i]) {
+                        if (ps[0]) ps[0].textContent = badgeData[i][0] || '';
+                        if (ps[1]) ps[1].textContent = badgeData[i][1] || '';
+                    }
                 });
             }
 
-            document.querySelectorAll('#services .grid > div').forEach((card, i) => {
-                const item = site.services[i];
-                if (!item) return;
-                const h3 = card.querySelector('h3');
-                const p = card.querySelector('p');
-                if (h3) h3.textContent = item.title;
-                if (p) p.textContent = item.desc;
-            });
+            // Public homepage hero slider (independently managed from the public gallery).
+            publicHeroInit(String(site.heroSliderUrls || ''));
 
-            document.querySelectorAll('#process .grid > div').forEach((card, i) => {
-                const item = site.processSteps[i];
-                if (!item) return;
-                const h3 = card.querySelector('h3');
-                const p = card.querySelector('p');
-                if (h3) h3.textContent = item.title;
-                if (p) p.textContent = item.desc;
-            });
-
-            document.querySelectorAll('#faq .accordion-item').forEach((itemEl, i) => {
-                const faq = site.faqs[i];
-                if (!faq) return;
-                const qSpan = itemEl.querySelector('.accordion-header span');
-                const aP = itemEl.querySelector('.accordion-content p');
-                if (qSpan) qSpan.textContent = faq.q;
-                if (aP) aP.textContent = faq.a;
-            });
-
-            const contactSection = document.getElementById('contact');
-            if (contactSection) {
-                const ps = contactSection.querySelectorAll('.space-y-6 p');
-                if (ps[0]) ps[0].textContent = site.dhakaAddr;
-                if (ps[1]) ps[1].textContent = site.tangailAddr;
-                if (ps[2]) ps[2].textContent = site.phoneDhaka;
-                if (ps[3]) ps[3].textContent = site.phoneTangail;
-                if (ps[4]) ps[4].textContent = site.email;
-                if (ps[5]) ps[5].textContent = site.officeHours;
+            // Services: rebuild the cards so edits are not limited to the original card count.
+            const servicesGrid = document.querySelector('#services .grid');
+            if (servicesGrid) {
+                servicesGrid.innerHTML = (site.services || []).map((item) => `
+                    <div class="bg-cream p-6 rounded-2xl border border-stone-200 hover:border-gold-500/50 transition">
+                        <h3 class="text-lg font-bold text-emerald-950 mb-2">${wmEscapeHtml(item.title || '')}</h3>
+                        <p class="text-stone-600 text-sm leading-relaxed">${wmEscapeHtml(item.desc || '')}</p>
+                    </div>`).join('');
             }
 
-            const footerDesc = document.querySelector('footer .grid > div:first-child p.text-sm');
-            if (footerDesc) footerDesc.textContent = site.footerDesc;
-            const footerCopy = document.querySelector('footer .pt-8 p');
-            if (footerCopy) footerCopy.textContent = site.footerCopy;
+            // Process steps: rebuild dynamically, including any future steps.
+            const processGrid = document.querySelector('#process .grid');
+            if (processGrid) {
+                processGrid.innerHTML = (site.processSteps || []).map((item, i) => `
+                    <div class="relative bg-emerald-900/50 border border-emerald-700/60 p-6 rounded-2xl">
+                        <div class="w-10 h-10 rounded-full bg-gold-600 text-white font-bold flex items-center justify-center mb-4">${i + 1}</div>
+                        <h3 class="text-lg font-bold text-white mb-2">${wmEscapeHtml(item.title || '')}</h3>
+                        <p class="text-emerald-100/80 text-sm leading-relaxed">${wmEscapeHtml(item.desc || '')}</p>
+                    </div>`).join('');
+            }
 
+            // FAQ: rebuild all questions, rather than updating only the original five.
+            const faqGrid = document.querySelector('#faq .max-w-3xl');
+            if (faqGrid) {
+                faqGrid.innerHTML = (site.faqs || []).map((faq, i) => `
+                    <div class="accordion-item bg-white rounded-xl border border-stone-200 overflow-hidden mb-3">
+                        <button type="button" class="accordion-header w-full flex items-center justify-between text-left p-5 font-semibold text-emerald-950 hover:bg-emerald-50 transition" onclick="toggleAccordion(this)">
+                            <span>${wmEscapeHtml(faq.q || '')}</span>
+                            <i class="fa-solid fa-chevron-down accordion-icon text-gold-600"></i>
+                        </button>
+                        <div class="accordion-content px-5 text-stone-600 leading-relaxed">
+                            <p class="pb-5">${wmEscapeHtml(faq.a || '')}</p>
+                        </div>
+                    </div>`).join('');
+            }
+
+            // Notice banner and gallery section.
+            let noticeBanner = document.getElementById('cms-public-notice');
+            if (site.notice) {
+                if (!noticeBanner) {
+                    noticeBanner = document.createElement('div');
+                    noticeBanner.id = 'cms-public-notice';
+                    noticeBanner.className = 'cms-notice-ticker bg-amber-50 border-y border-amber-200 text-amber-950 py-3 text-sm font-semibold overflow-hidden';
+                    const home = document.getElementById('home');
+                    if (home) home.insertAdjacentElement('afterend', noticeBanner);
+                }
+                if (noticeBanner) {
+                    noticeBanner.innerHTML = `<div class="cms-notice-track"><span>${wmEscapeHtml(site.notice)}</span><span aria-hidden="true">${wmEscapeHtml(site.notice)}</span></div>`;
+                }
+            } else if (noticeBanner) {
+                noticeBanner.remove();
+            }
+
+            let gallerySection = document.getElementById('cms-public-gallery');
+            const galleryUrls = String(site.galleryUrls || '').split(/\r?\n/).map(x => x.trim()).filter(Boolean);
+            if (galleryUrls.length) {
+                if (!gallerySection) {
+                    gallerySection = document.createElement('section');
+                    gallerySection.id = 'cms-public-gallery';
+                    gallerySection.className = 'py-16 bg-cream';
+                    const contact = document.getElementById('contact');
+                    if (contact) contact.insertAdjacentElement('beforebegin', gallerySection);
+                }
+                gallerySection.innerHTML = `<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"><h2 class="text-3xl font-bold text-emerald-950 text-center mb-8">গ্যালারি</h2><div class="grid grid-cols-2 md:grid-cols-3 gap-4">${galleryUrls.map(url => {
+                    const safe = url.startsWith('data:image/') ? url : wmSafeImageUrl(url);
+                    return safe ? `<img src="${safe}" alt="আস-সাফা গ্যালারি" loading="lazy" class="w-full h-48 object-cover rounded-2xl border border-stone-200">` : '';
+                }).join('')}</div></div>`;
+            } else {
+                if (!gallerySection) {
+                    gallerySection = document.createElement('section');
+                    gallerySection.id = 'cms-public-gallery';
+                    gallerySection.className = 'py-12 bg-cream';
+                    const contact = document.getElementById('contact');
+                    if (contact) contact.insertAdjacentElement('beforebegin', gallerySection);
+                }
+                gallerySection.innerHTML = '<div class="max-w-7xl mx-auto px-4 text-center text-stone-500 text-sm">গ্যালারির ছবি শিগগিরই যুক্ত করা হবে।</div>';
+            }
+
+            // Contact information
+            const contact = document.getElementById('contact');
+            if (contact) {
+                const detailBlocks = contact.querySelectorAll('.space-y-6 > div');
+                const addressPs = detailBlocks[0]?.querySelectorAll('p') || [];
+                const phonePs = detailBlocks[1]?.querySelectorAll('p') || [];
+                const emailPs = detailBlocks[2]?.querySelectorAll('p') || [];
+                if (addressPs[0]) addressPs[0].textContent = site.dhakaAddr || '';
+                if (addressPs[1]) addressPs[1].textContent = site.tangailAddr || '';
+                if (phonePs[0]) phonePs[0].textContent = site.phoneDhaka || '';
+                if (phonePs[1]) phonePs[1].textContent = site.phoneTangail || '';
+                if (emailPs[0]) emailPs[0].textContent = site.email || '';
+                if (emailPs[1]) emailPs[1].textContent = site.officeHours || '';
+            }
+
+            // Footer description, copyright and social links.
+            const footerDesc = document.querySelector('footer .grid > div:first-child p.text-sm');
+            if (footerDesc) footerDesc.textContent = site.footerDesc || '';
+            const footerCopy = document.querySelector('footer .pt-8 p');
+            if (footerCopy) footerCopy.textContent = site.footerCopy || '';
+            const socialLinks = document.querySelectorAll('footer .grid > div:first-child .flex.gap-3 a');
+            const socialValues = [site.socials?.facebook, site.socials?.whatsapp, site.socials?.youtube];
+            socialLinks.forEach((a, i) => {
+                const value = socialValues[i] || '#';
+                a.href = value;
+                a.target = value === '#' ? '' : '_blank';
+                a.rel = value === '#' ? '' : 'noopener noreferrer';
+            });
+
+            // Package cards and booking form options.
             packagesData.splice(0, packagesData.length, ...pkgs);
             ADM_PACKAGES.splice(0, ADM_PACKAGES.length, ...pkgs.map(p => ({
                 title: p.title,
                 fee: Number(p.fee || String(p.price || '').replace(/[^0-9]/g, '') || 0)
             })));
-
             const activeFilterBtn = document.querySelector('.filter-btn.active-tab');
             renderPackages(activeFilterBtn ? activeFilterBtn.dataset.filter : 'all');
-
             const allBtn = document.querySelector('.filter-btn[data-filter="all"]');
             if (allBtn) allBtn.textContent = `সব প্যাকেজ (${pkgs.length})`;
-
             if (admPkgSel) {
                 const prevVal = admPkgSel.value;
-                admPkgSel.innerHTML = ADM_PACKAGES.map((p) => `<option value="${p.title}" data-fee="${p.fee}">${p.title}</option>`).join('');
+                admPkgSel.innerHTML = ADM_PACKAGES.map(p => `<option value="${wmEscapeHtml(p.title)}" data-fee="${p.fee}">${wmEscapeHtml(p.title)}</option>`).join('');
                 if (ADM_PACKAGES.some(p => p.title === prevVal)) admPkgSel.value = prevVal;
                 const opt = admPkgSel.selectedOptions[0];
                 if (opt?.dataset.fee && admFeeInp) admFeeInp.value = opt.dataset.fee;
             }
+        }
+
+        function wmEscapeHtml(value) {
+            return String(value ?? '').replace(/[&<>"']/g, ch => ({
+                '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+            }[ch]));
+        }
+
+        function wmSafeImageUrl(value) {
+            try {
+                const url = new URL(String(value), location.href);
+                return ['http:', 'https:'].includes(url.protocol) ? url.href : '';
+            } catch (_) { return ''; }
         }
 
         let wmActiveTab = 'homepage';
@@ -3171,17 +3440,58 @@
                 editor.innerHTML = `
                     <textarea id="cms-footer-desc" rows="2" class="w-full px-3 py-2 rounded-lg border text-sm" placeholder="পরিচিতি">${site.footerDesc}</textarea>
                     <div class="space-y-2">
+                        <div class="text-sm font-bold text-emerald-950">সেবাসমূহ</div>
                         ${site.services.map((s, i) => `
                             <div class="border rounded-xl p-3 bg-stone-50 space-y-1.5">
                                 <input id="cms-svc-title-${i}" class="w-full px-2.5 py-1.5 rounded-lg border bg-white text-xs" value="${String(s.title).replace(/"/g, '&quot;')}">
                                 <textarea id="cms-svc-desc-${i}" rows="2" class="w-full px-2.5 py-1.5 rounded-lg border bg-white text-xs">${s.desc}</textarea>
                             </div>
                         `).join('')}
+                        <div class="text-sm font-bold text-emerald-950 pt-3">প্রক্রিয়ার ধাপসমূহ</div>
+                        ${site.processSteps.map((s, i) => `
+                            <div class="border rounded-xl p-3 bg-emerald-50/50 space-y-1.5">
+                                <input id="cms-step-title-${i}" class="w-full px-2.5 py-1.5 rounded-lg border bg-white text-xs" value="${String(s.title).replace(/"/g, '&quot;')}">
+                                <textarea id="cms-step-desc-${i}" rows="2" class="w-full px-2.5 py-1.5 rounded-lg border bg-white text-xs">${s.desc}</textarea>
+                            </div>
+                        `).join('')}
                     </div>`;
             } else if (wmActiveTab === 'gallery') {
                 editor.innerHTML = `
-                    <input id="cms-notice" class="w-full px-3 py-2 rounded-lg border text-sm" value="${String(site.notice || '').replace(/"/g, '&quot;')}" placeholder="নোটিশ বার্তা">
-                    <textarea id="cms-gallery-urls" rows="3" class="w-full px-3 py-2 rounded-lg border text-sm" placeholder="গ্যালারি ইমেজ লিংক (কমা দিয়ে আলাদা করুন)">${site.galleryUrls || ''}</textarea>`;
+                    <div class="space-y-3">
+                        <div>
+                            <h3 class="font-bold text-emerald-950">ওয়েবসাইট গ্যালারি</h3>
+                            <p class="text-xs text-stone-500 mt-1">এখানে আপলোড করা ছবিগুলো হেডারের “গ্যালারি” বাটনে দেখা যাবে।</p>
+                        </div>
+                        <label class="block text-xs font-bold text-emerald-950">কম্পিউটার / মোবাইল থেকে ছবি নির্বাচন করুন</label>
+                        <input id="cms-gallery-files" type="file" accept="image/*" multiple onchange="wmHandleGalleryFiles(this)" class="w-full text-xs file:mr-3 file:px-3 file:py-2 file:rounded-lg file:border-0 file:bg-emerald-900 file:text-white">
+                        <p class="text-[11px] text-stone-500">একসঙ্গে একাধিক ছবি নির্বাচন করা যাবে। প্রতিটি ছবি কমপ্রেস করে যোগ হবে।</p>
+                        <div id="cms-gallery-preview" class="grid grid-cols-2 sm:grid-cols-3 gap-2"></div>
+                        <label class="block text-xs font-bold text-emerald-950 pt-2">অথবা ছবির URL দিন (ঐচ্ছিক)</label>
+                        <textarea id="cms-gallery-urls" rows="3" class="w-full px-3 py-2 rounded-lg border text-xs" placeholder="প্রতি লাইনে একটি ছবির URL দিন">${wmEscapeHtml(site.galleryUrls || '')}</textarea>
+
+                        <div class="border-t border-stone-200 pt-4 mt-4 space-y-3">
+                            <div>
+                                <h3 class="font-bold text-emerald-950">হোমপেজের অটো ইমেজ স্লাইডার</h3>
+                                <p class="text-xs text-stone-500 mt-1">পাবলিক ওয়েবসাইটের প্রথম অংশে ১–৫টি ছবি স্বয়ংক্রিয়ভাবে দেখাবে। প্রতি ৬ সেকেন্ডে ছবি বদলাবে। এই ছবিগুলো সাধারণ গ্যালারি থেকে আলাদা থাকবে।</p>
+                            </div>
+                            <label class="block text-xs font-bold text-emerald-950">স্লাইডারের জন্য ছবি নির্বাচন করুন (সর্বোচ্চ ৫টি)</label>
+                            <input id="cms-hero-slider-files" type="file" accept="image/*" multiple onchange="wmHandleHeroSliderFiles(this)" class="w-full text-xs file:mr-3 file:px-3 file:py-2 file:rounded-lg file:border-0 file:bg-emerald-900 file:text-white">
+                            <p class="text-[11px] text-stone-500">ছবি স্বয়ংক্রিয়ভাবে কমপ্রেস হবে। ছবি যোগ বা বাদ দেওয়ার পর নিচের “সংরক্ষণ করুন” বাটনে চাপ দিন।</p>
+                            <div id="cms-hero-slider-preview" class="grid grid-cols-2 sm:grid-cols-3 gap-2"></div>
+                            <label class="block text-xs font-bold text-emerald-950">অথবা ছবির URL দিন (প্রতি লাইনে একটি)</label>
+                            <textarea id="cms-hero-slider-urls" rows="3" class="w-full px-3 py-2 rounded-lg border text-xs" placeholder="https://example.com/kaaba.jpg">${wmEscapeHtml(site.heroSliderUrls || '')}</textarea>
+                        </div>
+                    </div>`;
+                wmRenderGalleryEditorPreview();
+                wmRenderHeroSliderEditorPreview();
+            } else if (wmActiveTab === 'notice') {
+                editor.innerHTML = `
+                    <div class="space-y-3">
+                        <h3 class="font-bold text-emerald-950">নোটিশ ব্যবস্থাপনা</h3>
+                        <label class="block text-xs font-bold text-emerald-950">চলমান নোটিশের লেখা</label>
+                        <textarea id="cms-notice" rows="4" class="w-full px-3 py-2 rounded-lg border text-sm" placeholder="এখানে নোটিশ লিখুন">${wmEscapeHtml(site.notice || '')}</textarea>
+                        <p class="text-[11px] text-stone-500">সংরক্ষণ করলে হোমপেজে আলাদা নোটিশ বারে লেখাটি ডান দিক থেকে বাম দিকে চলবে।</p>
+                    </div>`;
             } else if (wmActiveTab === 'contact') {
                 editor.innerHTML = `
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -3211,6 +3521,156 @@
             wmRenderPreview();
         }
 
+        function wmGalleryItems() {
+            return String(document.getElementById('cms-gallery-urls')?.value || '')
+                .split(/\r?\n/).map(v => v.trim()).filter(Boolean);
+        }
+
+        function wmHeroSliderItems() {
+            return String(document.getElementById('cms-hero-slider-urls')?.value || '')
+                .split(/\r?\n/).map(v => v.trim()).filter(Boolean).slice(0, 5);
+        }
+
+        function wmRenderHeroSliderEditorPreview() {
+            const wrap = document.getElementById('cms-hero-slider-preview');
+            if (!wrap) return;
+            const items = wmHeroSliderItems();
+            wrap.innerHTML = items.map((src, i) => `
+                <div class="relative border rounded-lg overflow-hidden bg-white">
+                    <img src="${wmSafeImageUrl(src) || (src.startsWith('data:image/') ? src : '')}" alt="স্লাইডার ছবি ${i+1}" class="w-full h-24 object-cover" onerror="this.style.display='none'">
+                    <button type="button" onclick="wmRemoveHeroSliderImage(${i})" class="absolute top-1 right-1 rounded-full bg-red-600 text-white w-6 h-6 text-xs" aria-label="স্লাইডার ছবি মুছুন">×</button>
+                    <div class="px-1.5 py-1 text-[10px] text-stone-500 truncate">স্লাইড ${i+1}</div>
+                </div>`).join('');
+            if (!items.length) wrap.innerHTML = '<p class="col-span-full text-xs text-stone-500">এখনো স্লাইডার ছবি যোগ করা হয়নি। ছবি না দিলে আগের Hero ব্যাকগ্রাউন্ডই দেখা যাবে।</p>';
+        }
+
+        window.wmRemoveHeroSliderImage = function(index) {
+            const field = document.getElementById('cms-hero-slider-urls');
+            if (!field) return;
+            const items = wmHeroSliderItems();
+            items.splice(index, 1);
+            field.value = items.join('\n');
+            wmRenderHeroSliderEditorPreview();
+        };
+
+        window.wmHandleHeroSliderFiles = async function(input) {
+            const field = document.getElementById('cms-hero-slider-urls');
+            if (!field || !input.files?.length) return;
+            const files = Array.from(input.files).filter(file => file.type.startsWith('image/'));
+            if (!files.length) {
+                showToast('অনুগ্রহ করে ছবি ফাইল নির্বাচন করুন।');
+                return;
+            }
+            const current = wmHeroSliderItems();
+            if (current.length + files.length > 5) {
+                showToast('স্লাইডারে সর্বোচ্চ ৫টি ছবি রাখা যাবে। আগে কিছু ছবি বাদ দিন।');
+                input.value = '';
+                return;
+            }
+            const readAndCompress = file => new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onerror = () => reject(new Error('ছবি পড়া যায়নি'));
+                reader.onload = () => {
+                    const img = new Image();
+                    img.onerror = () => reject(new Error('ছবিটি খোলা যায়নি'));
+                    img.onload = () => {
+                        const maxSide = 1000;
+                        const scale = Math.min(1, maxSide / Math.max(img.width, img.height));
+                        const canvas = document.createElement('canvas');
+                        canvas.width = Math.max(1, Math.round(img.width * scale));
+                        canvas.height = Math.max(1, Math.round(img.height * scale));
+                        const ctx = canvas.getContext('2d');
+                        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+                        resolve(canvas.toDataURL('image/jpeg', 0.56));
+                    };
+                    img.src = reader.result;
+                };
+                reader.readAsDataURL(file);
+            });
+            try {
+                const added = await Promise.all(files.map(readAndCompress));
+                const combined = [...current, ...added];
+                const estimatedBytes = combined.reduce((sum, item) => sum + Math.ceil(item.length * 0.75), 0);
+                if (estimatedBytes > 1800000) {
+                    showToast('স্লাইডারের ছবিগুলোর মোট সাইজ বেশি। ছোট/কম ছবি দিয়ে আবার চেষ্টা করুন (মোট প্রায় ১.৮ MB-এর মধ্যে)।');
+                    return;
+                }
+                field.value = combined.join('\n');
+                wmRenderHeroSliderEditorPreview();
+                showToast(`${added.length}টি স্লাইডার ছবি যোগ হয়েছে। এখন সংরক্ষণ করুন।`);
+            } catch (error) {
+                showToast('একটি ছবি প্রসেস করা যায়নি। অন্য ছবি চেষ্টা করুন।');
+            }
+            input.value = '';
+        };
+
+        function wmRenderGalleryEditorPreview() {
+            const wrap = document.getElementById('cms-gallery-preview');
+            if (!wrap) return;
+            const items = wmGalleryItems();
+            wrap.innerHTML = items.map((src, i) => `
+                <div class="relative border rounded-lg overflow-hidden bg-white">
+                    <img src="${wmSafeImageUrl(src) || (src.startsWith('data:image/') ? src : '')}" alt="গ্যালারি ছবি ${i+1}" class="w-full h-24 object-cover" onerror="this.style.display='none'">
+                    <button type="button" onclick="wmRemoveGalleryImage(${i})" class="absolute top-1 right-1 rounded-full bg-red-600 text-white w-6 h-6 text-xs" aria-label="ছবি মুছুন">×</button>
+                    <div class="px-1.5 py-1 text-[10px] text-stone-500 truncate">ছবি ${i+1}</div>
+                </div>`).join('');
+        }
+
+        window.wmRemoveGalleryImage = function(index) {
+            const field = document.getElementById('cms-gallery-urls');
+            if (!field) return;
+            const items = wmGalleryItems();
+            items.splice(index, 1);
+            field.value = items.join('\n');
+            wmRenderGalleryEditorPreview();
+        };
+
+        window.wmHandleGalleryFiles = async function(input) {
+            const field = document.getElementById('cms-gallery-urls');
+            if (!field || !input.files?.length) return;
+            const files = Array.from(input.files).filter(file => file.type.startsWith('image/'));
+            if (!files.length) {
+                showToast('অনুগ্রহ করে ছবি ফাইল নির্বাচন করুন।');
+                return;
+            }
+            const readAndCompress = file => new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onerror = () => reject(new Error('ছবি পড়া যায়নি'));
+                reader.onload = () => {
+                    const img = new Image();
+                    img.onerror = () => reject(new Error('ছবিটি খোলা যায়নি'));
+                    img.onload = () => {
+                        const maxSide = 900;
+                        const scale = Math.min(1, maxSide / Math.max(img.width, img.height));
+                        const canvas = document.createElement('canvas');
+                        canvas.width = Math.max(1, Math.round(img.width * scale));
+                        canvas.height = Math.max(1, Math.round(img.height * scale));
+                        const ctx = canvas.getContext('2d');
+                        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+                        resolve(canvas.toDataURL('image/jpeg', 0.58));
+                    };
+                    img.src = reader.result;
+                };
+                reader.readAsDataURL(file);
+            });
+            try {
+                const added = await Promise.all(files.map(readAndCompress));
+                const existing = wmGalleryItems();
+                const combined = [...existing, ...added];
+                const estimatedBytes = combined.reduce((sum, item) => sum + Math.ceil(item.length * 0.75), 0);
+                if (estimatedBytes > 2200000) {
+                    showToast('ছবিগুলোর মোট সাইজ বেশি হয়েছে। কম সংখ্যক বা ছোট সাইজের ছবি দিন (মোট প্রায় ২ MB-এর মধ্যে)।');
+                    return;
+                }
+                field.value = combined.join('\n');
+                wmRenderGalleryEditorPreview();
+                showToast(`${added.length}টি ছবি যোগ হয়েছে। এখন সংরক্ষণ করুন।`);
+            } catch (error) {
+                showToast('একটি ছবি প্রসেস করা যায়নি। অন্য ছবি চেষ্টা করুন।');
+            }
+            input.value = '';
+        };
+
         function wmCollectCurrentState() {
             if (typeof DEFAULT_CMS_SITE === 'undefined') return;
             const state = admLoadState();
@@ -3238,6 +3698,7 @@
                 footerDesc: document.getElementById('cms-footer-desc')?.value.trim() ?? site.footerDesc,
                 notice: document.getElementById('cms-notice')?.value.trim() ?? site.notice,
                 galleryUrls: document.getElementById('cms-gallery-urls')?.value.trim() ?? site.galleryUrls,
+                heroSliderUrls: (document.getElementById('cms-hero-slider-urls')?.value.trim() ?? site.heroSliderUrls ?? '').split(/\r?\n/).map(v => v.trim()).filter(Boolean).slice(0, 5).join('\n'),
                 phoneDhaka: document.getElementById('cms-phone-dhaka')?.value.trim() ?? site.phoneDhaka,
                 phoneTangail: document.getElementById('cms-phone-tangail')?.value.trim() ?? site.phoneTangail,
                 email: document.getElementById('cms-email')?.value.trim() ?? site.email,
@@ -3249,6 +3710,10 @@
                 services: site.services.map((s, i) => ({
                     title: document.getElementById(`cms-svc-title-${i}`)?.value.trim() ?? s.title,
                     desc: document.getElementById(`cms-svc-desc-${i}`)?.value.trim() ?? s.desc
+                })),
+                processSteps: site.processSteps.map((s, i) => ({
+                    title: document.getElementById(`cms-step-title-${i}`)?.value.trim() ?? s.title,
+                    desc: document.getElementById(`cms-step-desc-${i}`)?.value.trim() ?? s.desc
                 })),
                 faqs: site.faqs.map((f, i) => ({
                     q: document.getElementById(`cms-faq-q-${i}`)?.value.trim() ?? f.q,
@@ -3270,7 +3735,12 @@
                     localStorage.setItem(WM_BACKUP_KEY, prev);
                 }
             } catch (_) {}
-            saveSharedPortalState(state);
+            const saved = saveSharedPortalState(state);
+            if (!saved) {
+                showToast('সংরক্ষণ হয়নি: ব্রাউজারের স্টোরেজ পূর্ণ। গ্যালারির কিছু ছবি মুছে ছোট সাইজের ছবি দিয়ে আবার চেষ্টা করুন।');
+                wmSetStatus('সংরক্ষণ ব্যর্থ');
+                return;
+            }
             try {
                 localStorage.setItem(WM_STORAGE_KEY, JSON.stringify({ cmsSite: state.cmsSite, cmsPackages: state.cmsPackages }));
             } catch (_) {}
@@ -3377,6 +3847,7 @@
                 if (!state.cmsPackages && Array.isArray(legacy.cmsPackages) && legacy.cmsPackages.length) { state.cmsPackages = legacy.cmsPackages; changed = true; }
                 if (changed) saveSharedPortalState(state);
             } catch (_) {}
+            if (typeof applyCmsToPublicSite === 'function') applyCmsToPublicSite();
         })();
     </script>
 
